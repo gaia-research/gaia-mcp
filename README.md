@@ -15,7 +15,7 @@
 > here*, not *it broke*. New work should target the plugin instead.
 >
 > See [`DEPRECATION.md`](DEPRECATION.md) for the full closeout notes, including
-> the pending `npm deprecate` steps.
+> the npm deprecation notice already set on both packages.
 
 # Gaia MCP
 

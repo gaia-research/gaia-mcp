@@ -23,23 +23,20 @@ dependencies. That supersedes what this repo publishes.
   history stay available for reference.
 - Deprecated means *don't start new work here* — not *it broke*.
 
-## Outstanding: `npm deprecate`
+## Done: `npm deprecate`
 
-The remaining step is marking both npm packages deprecated so `npm install`
-prints a pointer to the plugin. This needs npm publish credentials for the
-`gaia-research` org, which the agent that wrote this file does not have
-(`npm whoami` returns 401 in this environment). Whoever holds the token should
-run:
+Both npm packages are marked deprecated in the registry, so `npm install` and
+`npm view` print a pointer to the plugin. As of 2026-12-06,
+`npm view @gaia-research/mcp deprecated` and `npm view skill-hell deprecated`
+both return:
 
-```sh
-npm deprecate @gaia-research/mcp "Deprecated: superseded by the Skill Heaven Claude Code plugin, which bundles this MCP server directly. See https://github.com/gaia-research/gaia-skill-heaven"
+> Superseded by the Skill Heaven Claude Code plugin, which bundles this server
+> — nothing to install separately. Still installable and not unpublished, but
+> no longer developed: https://github.com/gaia-research/gaia-skill-heaven
 
-npm deprecate skill-hell "Deprecated: superseded by the Skill Heaven Claude Code plugin, which bundles this MCP server directly. See https://github.com/gaia-research/gaia-skill-heaven"
-```
-
-Both commands only set the npm registry's deprecation notice (shown on every
-`npm install` / `npm view`) — they do not unpublish, remove, or modify any
-package contents, and they are reversible with `npm deprecate <pkg> ""`.
+This only sets the registry's deprecation notice. Nothing is unpublished, and
+no package contents were modified. It is reversible by a holder of the npm
+publish credentials with `npm deprecate <pkg> ""`.
 
 Nothing else is required for the deprecation itself; this document, together
 with the banners on the root and alias `README.md`, is the rest of the
