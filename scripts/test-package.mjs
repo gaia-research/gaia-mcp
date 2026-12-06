@@ -38,7 +38,9 @@ try {
     { cwd: temporaryDirectory, env: realNpmEnvironment },
   );
 
+  const fixtureRequests = [];
   fixtureServer = createServer((request, response) => {
+    fixtureRequests.push(request.url);
     response.setHeader("content-type", "application/json");
     response.end(
       JSON.stringify(
@@ -100,8 +102,8 @@ try {
     env: {
       PATH: process.env.PATH ?? "",
       HOME: process.env.HOME ?? "",
-      GAIA_REGISTRY_URL: `${baseUrl}/generic.json`,
-      GAIA_NAMED_SKILLS_URL: `${baseUrl}/named.json`,
+      TREE_URL: `${baseUrl}/generic.json`,
+      TREE_NAMED_URL: `${baseUrl}/named.json`,
     },
     stderr: "pipe",
   });
@@ -123,6 +125,12 @@ try {
     firstResult.id !== "automated-testing"
   ) {
     throw new Error("Packed server did not return the expected search result.");
+  }
+
+  if (!fixtureRequests.includes("/generic.json")) {
+    throw new Error(
+      "Packed server never requested the fixture server; check TREE_URL.",
+    );
   }
 
   process.stdout.write("Clean package install and stdio query passed.\n");
